@@ -3,58 +3,58 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useApp.js';
 import Icon from '../components/Icon.jsx';
 
-// Định nghĩa các gói và quyền của từng gói
+// Định nghĩa các cấp bậc Guild và đặc quyền
 const PLANS = [
   {
     id: 'free',
-    name: 'Free',
+    name: 'Tân Thủ (Free)',
     icon: 'leaf',
     price: 'Miễn phí',
     color: '#6b7280',
     glowColor: 'rgba(107,114,128,0.3)',
     perks: [
-      { label: 'Xem trang giới thiệu', granted: true },
-      { label: 'Xem danh sách chương truyện', granted: true },
-      { label: 'Đọc nội dung chương (có login)', granted: true },
-      { label: 'Tải game Alpha', granted: false },
-      { label: 'Truy cập Discord VIP', granted: false },
-      { label: 'Nhận vật phẩm độc quyền trong game', granted: false },
-      { label: 'Đặt tên nhân vật độc quyền', granted: false },
+      { label: 'Xem Biên Niên Sử Guild', granted: true },
+      { label: 'Xem danh mục Thư Viện Lore', granted: true },
+      { label: 'Đọc cuộn thư Lore (khi vào Guild)', granted: true },
+      { label: 'Nhận ấn bản Alpha trong Kho Tải', granted: false },
+      { label: 'Bước vào Đại Điện Discord VIP', granted: false },
+      { label: 'Nhận Thánh Vật độc quyền trong game', granted: false },
+      { label: 'Khắc Danh Hiệu nhân vật độc quyền', granted: false },
     ],
   },
   {
     id: 'premium',
-    name: 'Premium',
+    name: 'Kỵ Sĩ (Premium)',
     icon: 'star',
     price: '49.000đ / tháng',
     color: '#43b1b1',
     glowColor: 'rgba(67,177,177,0.3)',
     recommended: true,
     perks: [
-      { label: 'Xem trang giới thiệu', granted: true },
-      { label: 'Xem danh sách chương truyện', granted: true },
-      { label: 'Đọc nội dung chương (có login)', granted: true },
-      { label: 'Tải game Alpha', granted: true },
-      { label: 'Truy cập Discord VIP', granted: true },
-      { label: 'Nhận vật phẩm độc quyền trong game', granted: false },
-      { label: 'Đặt tên nhân vật độc quyền', granted: false },
+      { label: 'Xem Biên Niên Sử Guild', granted: true },
+      { label: 'Xem danh mục Thư Viện Lore', granted: true },
+      { label: 'Đọc cuộn thư Lore (khi vào Guild)', granted: true },
+      { label: 'Nhận ấn bản Alpha trong Kho Tải', granted: true },
+      { label: 'Bước vào Đại Điện Discord VIP', granted: true },
+      { label: 'Nhận Thánh Vật độc quyền trong game', granted: false },
+      { label: 'Khắc Danh Hiệu nhân vật độc quyền', granted: false },
     ],
   },
   {
     id: 'vip',
-    name: 'VIP',
+    name: 'Huyền Thoại (VIP)',
     icon: 'crown',
     price: '129.000đ / tháng',
     color: '#ffd700',
     glowColor: 'rgba(255,215,0,0.3)',
     perks: [
-      { label: 'Xem trang giới thiệu', granted: true },
-      { label: 'Xem danh sách chương truyện', granted: true },
-      { label: 'Đọc nội dung chương (có login)', granted: true },
-      { label: 'Tải game Alpha', granted: true },
-      { label: 'Truy cập Discord VIP', granted: true },
-      { label: 'Nhận vật phẩm độc quyền trong game', granted: true },
-      { label: 'Đặt tên nhân vật độc quyền', granted: true },
+      { label: 'Xem Biên Niên Sử Guild', granted: true },
+      { label: 'Xem danh mục Thư Viện Lore', granted: true },
+      { label: 'Đọc cuộn thư Lore (khi vào Guild)', granted: true },
+      { label: 'Nhận ấn bản Alpha trong Kho Tải', granted: true },
+      { label: 'Bước vào Đại Điện Discord VIP', granted: true },
+      { label: 'Nhận Thánh Vật độc quyền trong game', granted: true },
+      { label: 'Khắc Danh Hiệu nhân vật độc quyền', granted: true },
     ],
   },
 ];
@@ -96,27 +96,27 @@ function Dashboard() {
     setTimeout(() => setUpgradeMsg(''), 4000);
   };
 
-  // Thống kê nhanh
+  // Chỉ số nhân vật
   const quickStats = [
-    { icon: 'calendar', label: 'Ngày tham gia', value: profile?.created_at ? new Date(profile.created_at).toLocaleDateString('vi-VN') : '—' },
-    { icon: 'medal', label: 'Gói hiện tại', value: currentPlan?.name || 'Free' },
-    { icon: 'key', label: 'Quyền truy cập', value: `${currentPlan?.perks.filter(p => p.granted).length || 3} / ${PLANS[2].perks.length}` },
-    { icon: 'email', label: 'Email', value: profile?.email || user?.email || '—' },
+    { icon: 'calendar', label: 'Ngày Nhập Hội', value: profile?.created_at ? new Date(profile.created_at).toLocaleDateString('vi-VN') : '—' },
+    { icon: 'medal', label: 'Tước Hiệu Guild', value: currentPlan?.name || 'Tân Thủ' },
+    { icon: 'key', label: 'Ấn Ký Mở Khóa', value: `${currentPlan?.perks.filter(p => p.granted).length || 3} / ${PLANS[2].perks.length}` },
+    { icon: 'email', label: 'Mật Thư (Email)', value: profile?.email || user?.email || '—' },
   ];
 
   if (loading) {
     return (
       <section className="intro" style={{ textAlign: 'center', paddingTop: '80px' }}>
-        <div style={{ fontSize: '3rem', marginBottom: '16px' }}>⏳</div>
-        <p style={{ color: '#9ca3af' }}>Đang tải thông tin...</p>
+        <div style={{ marginBottom: '16px' }}><Icon name="hourglass" size={48} /></div>
+        <p style={{ color: '#9ca3af' }}>Đang triệu hồi hồ sơ nhân vật...</p>
       </section>
     );
   }
 
   return (
     <section className="intro page-entry-fade" style={{ maxWidth: '900px', margin: '0 auto' }}>
-      <p className="eyebrow">Dashboard</p>
-      <h1>Xin chào, {profile?.name || user?.name}! <Icon name="waving-hand" size={48} /></h1>
+      <p className="eyebrow">Hồ Sơ Mạo Hiểm Giả</p>
+      <h1>Chào Mừng Chiến Binh, {profile?.name || user?.name}! <Icon name="waving-hand" size={44} /></h1>
 
       {/* Upgrade Notice Toast */}
       {upgradeMsg && (
@@ -170,16 +170,16 @@ function Dashboard() {
         gap: '20px',
         flexWrap: 'wrap',
       }}>
-        <div style={{ fontSize: '3rem' }}>{currentPlan.icon}</div>
+        <div><Icon name={currentPlan.icon} size={48} /></div>
         <div style={{ flex: 1 }}>
           <p style={{ margin: '0 0 4px', color: currentPlan.color, fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-            Gói hiện tại
+            Tước Hiệu Hiện Tại
           </p>
           <h3 style={{ margin: '0 0 6px', color: 'white', fontSize: '1.5rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Icon name={currentPlan.icon} size={40} /> {currentPlan.name}
+            <Icon name={currentPlan.icon} size={32} /> {currentPlan.name}
           </h3>
           <p style={{ margin: 0, color: '#9ca3af', fontSize: '0.85rem' }}>
-            {currentPlanId === 'free' ? 'Nâng cấp để mở khóa toàn bộ tính năng!' : `Gói của bạn: ${currentPlan.price}`}
+            {currentPlanId === 'free' ? 'Thăng cấp tước hiệu để mở khóa toàn bộ bảo vật!' : `Cống nạp Guild: ${currentPlan.price}`}
           </p>
         </div>
         {currentPlanId === 'free' && (
@@ -194,14 +194,16 @@ function Dashboard() {
             onMouseEnter={e => { e.currentTarget.style.background = '#38a3a3'; e.currentTarget.style.transform = 'scale(1.03)'; }}
             onMouseLeave={e => { e.currentTarget.style.background = '#43b1b1'; e.currentTarget.style.transform = 'scale(1)'; }}
           >
-            <Icon name="lightning" size={20} /> Nâng cấp ngay
+            <Icon name="lightning" size={20} /> Thăng Cấp Ngay
           </button>
         )}
       </div>
 
       {/* Permissions List */}
       <div style={{ marginTop: '40px' }}>
-        <p className="eyebrow" style={{ marginBottom: '20px' }}>🔑 Quyền Truy Cập Của Bạn</p>
+        <p className="eyebrow" style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Icon name="key" size={20} /> Đặc Quyền Chiến Binh
+        </p>
         <div style={{
           background: 'rgba(255,255,255,0.03)',
           border: '1px solid rgba(255,255,255,0.08)',
@@ -242,7 +244,9 @@ function Dashboard() {
 
       {/* Plan Comparison Cards */}
       <div style={{ marginTop: '48px' }}>
-        <p className="eyebrow" style={{ marginBottom: '24px' }}>💎 Các Gói Đăng Ký</p>
+        <p className="eyebrow" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Icon name="gems" size={20} /> Bảng Tước Hiệu Guild
+        </p>
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
@@ -271,7 +275,9 @@ function Dashboard() {
                     background: plan.color, color: 'black', padding: '3px 16px',
                     borderRadius: '20px', fontSize: '0.72rem', fontWeight: 700,
                     whiteSpace: 'nowrap',
-                  }}>✨ Phổ biến nhất</div>
+                  }}>
+                    <Icon name="sparkles" size={12} /> Phổ biến nhất
+                  </div>
                 )}
                 {isActive && (
                   <div style={{
@@ -316,7 +322,7 @@ function Dashboard() {
                     transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
                   }}
                 >
-                  {isActive ? <><Icon name="checkmark" size={16} /> Đang dùng</> : plan.id === 'free' ? 'Gói cơ bản' : `Nâng lên ${plan.name}`}
+                  {isActive ? <><Icon name="checkmark" size={16} /> Đang Sở Hữu</> : plan.id === 'free' ? 'Cấp Cơ Bản' : `Thăng Lên ${plan.name}`}
                 </button>
               </div>
             );
@@ -332,10 +338,10 @@ function Dashboard() {
         gap: '12px',
       }}>
         {[
-          { icon: 'book', label: 'Xem cốt truyện', to: '/history' },
-          { icon: 'download', label: 'Tải game', to: '/download' },
-          { icon: 'sword', label: 'Dự án', to: '/project' },
-          { icon: 'info', label: 'Về chúng tôi', to: '/about' },
+          { icon: 'book', label: 'Thư Viện Lore', to: '/history' },
+          { icon: 'download', label: 'Kho Tải Game', to: '/download' },
+          { icon: 'sword', label: 'Bảng Nhiệm Vụ', to: '/project' },
+          { icon: 'info', label: 'Biên Niên Sử', to: '/about' },
         ].map((link, i) => (
           <Link key={i} to={link.to} style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center',
@@ -366,7 +372,7 @@ function Dashboard() {
           onMouseEnter={e => { e.currentTarget.style.background = 'rgba(239,68,68,0.2)'; }}
           onMouseLeave={e => { e.currentTarget.style.background = 'rgba(239,68,68,0.1)'; }}
         >
-          <Icon name="exit" size={20} /> Đăng xuất
+          <Icon name="exit" size={20} /> Rời Cổng Guild
         </button>
       </div>
     </section>

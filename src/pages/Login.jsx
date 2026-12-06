@@ -59,14 +59,14 @@ function Login() {
     <section className="login-page">
       <div className="login-card">
         <div className="login-header">
-          <p className="eyebrow">Member access</p>
-          <h1>Đăng nhập vào  T-beat Studio</h1>
-          <p>Truy cập bảng điều khiển dự án và tệp phát triển của bạn.</p>
+          <p className="eyebrow">Cổng Thành Hội Quán</p>
+          <h1>Bước Vào T-beat Guild</h1>
+          <p>Mở khóa bảng nhân vật, kho cổ thư và chiến dịch của bạn.</p>
         </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
           <label className="form-field">
-            Email
+            Hộp Thư Mạo Hiểm Giả (Email)
             <input
               type="email"
               name="email"
@@ -77,7 +77,7 @@ function Login() {
           </label>
 
           <label className="form-field">
-            Password
+            Mật Khẩu Ấn Ký
             <input
               type="password"
               name="password"
@@ -90,9 +90,9 @@ function Login() {
           <div className="login-options">
             <label className="remember-option">
               <input type="checkbox" name="remember" />
-              Remember me
+              Ghi nhớ ấn ký
             </label>
-            <Link to="/register">Bạn chưa có tài khoản?</Link>
+            <Link to="/register">Chưa có thẻ Guild?</Link>
           </div>
 
           {message ? (
@@ -100,7 +100,7 @@ function Login() {
           ) : null}
 
           <button className="login-button" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Logging in...' : 'Login'}
+            {isSubmitting ? 'Đang mở cổng...' : 'Vào Hội Quán'}
           </button>
         </form>
 

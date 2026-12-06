@@ -19,12 +19,12 @@ function About() {
 
   return (
     <section className="intro page-entry-fade">
-      <p className="eyebrow">About Us</p>
-      <h1>T-beat Studio.</h1>
+      <p className="eyebrow">Biên Niên Sử Guild</p>
+      <h1>Hội Quán T-beat.</h1>
       <p>
-        T-beat Studio là một indie studio được thành lập bởi một sinh viên đam mê game và công nghệ.
-        Chúng tôi đang xây dựng một dự án MMORPG 2D đầy tham vọng — nơi cốt truyện phong phú,
-        hệ thống chiến đấu sâu sắc và cộng đồng người chơi hòa quyện thành một trải nghiệm độc đáo.
+        T-beat Guild là một xưởng rèn game độc lập được sáng lập bởi một lữ khách đam mê thế giới ảo và ma thuật lập trình.
+        Chúng tôi đang chế tác một đại lục MMORPG 2D đầy tham vọng — nơi truyền thuyết sâu sắc,
+        hệ thống chiến đấu kịch tính và bang hội người chơi hòa quyện thành một hành trình bất hủ.
       </p>
 
       {/* Mission */}
@@ -37,7 +37,7 @@ function About() {
         backdropFilter: 'blur(10px)',
       }}>
         <p className="eyebrow" style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Icon name="target" size={24} /> Sứ Mệnh
+          <Icon name="target" size={24} /> Lời Thề Khởi Nguyên
         </p>
         <p style={{ fontSize: '1.05rem', lineHeight: '1.9', margin: 0 }}>
           Tạo ra một thế giới game nơi mỗi người chơi cảm thấy câu chuyện của mình thực sự quan trọng.
@@ -48,8 +48,8 @@ function About() {
 
       {/* Team */}
       <div style={{ marginTop: '60px' }}>
-        <p className="eyebrow" style={{ marginBottom: '24px' }}>
-          👥 Đội Ngũ
+        <p className="eyebrow" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Icon name="team-idea" size={24} /> Hội Đồng Sáng Lập
         </p>
         {members.map((m, i) => (
           <div key={i} style={{
@@ -87,7 +87,7 @@ function About() {
       {/* Tech Stack */}
       <div style={{ marginTop: '60px' }}>
         <p className="eyebrow" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Icon name="maintenance" size={24} /> Công Nghệ Sử Dụng
+          <Icon name="maintenance" size={24} /> Cổ Thuật & Pháp Khí
         </p>
         <div style={{
           display: 'grid',
@@ -133,8 +133,8 @@ function About() {
         border: '1px solid rgba(67,177,177,0.2)',
         borderRadius: '20px',
       }}>
-        <p className="eyebrow">
-          📬 Liên Hệ
+        <p className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+          <Icon name="envelope" size={22} /> Gửi Bồ Câu Đưa Thư
         </p>
         <p style={{ color: '#d1d5db', fontSize: '1rem' }}>
           Có ý tưởng, góp ý hoặc muốn đồng hành cùng dự án? Hãy liên hệ với chúng tôi!

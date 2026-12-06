@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { storyData } from '../data/story.js';
+import Icon from '../components/Icon.jsx';
 
 function History() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -25,7 +26,7 @@ function History() {
 
     return (
         <section className="intro page-entry-fade">
-            <p className="eyebrow">History & Lore</p>
+            <p className="eyebrow">Thư Viện Cổ Thư · Lore</p>
             <h1>{storyData.title}</h1>
 
             {showLoginMsg && (
@@ -43,7 +44,8 @@ function History() {
                     fontWeight: 'bold',
                     animation: 'fantasyGlow 2s infinite'
                 }}>
-                    ⚠️ Bạn phải đăng nhập để xem nội dung này!
+                    <Icon name="hazard-sign" size={18} style={{ marginRight: '8px' }} />
+                    Bạn cần gia nhập Guild để mở phong ấn chương truyện này!
                 </div>
             )}
             
@@ -98,16 +100,15 @@ function History() {
                                 {!isLoggedIn && (
                                     <div style={{
                                         position: 'absolute',
-                                        fontSize: '2rem',
                                         zIndex: 2
-                                    }}>🔒</div>
+                                    }}><Icon name="padlock" size={36} /></div>
                                 )}
                             </div>
                             
                             <div style={{ padding: '20px', textAlign: 'center' }}>
                                 <h3 style={{ color: 'white', margin: 0, fontSize: '1.1rem' }}>{chapter.title}</h3>
                                 <p style={{ color: isLoggedIn ? 'gold' : '#9ca3af', fontSize: '0.85rem', marginTop: '8px' }}>
-                                    {isLoggedIn ? 'Xem ngay →' : 'Yêu cầu đăng nhập'}
+                                    {isLoggedIn ? 'Mở Cuộn Thư →' : 'Phong Ấn · Cần Vào Guild'}
                                 </p>
                             </div>
                         </div>

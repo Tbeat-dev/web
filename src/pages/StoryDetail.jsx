@@ -8,8 +8,8 @@ function StoryDetail() {
     if (!chapter) {
         return (
             <section className="intro">
-                <h1>Không tìm thấy chương này!</h1>
-                <Link to="/history" style={{ color: 'gold' }}>Quay lại</Link>
+                <h1>Không Tìm Thấy Cuộn Thư Này!</h1>
+                <Link to="/history" style={{ color: 'gold' }}>← Quay Lại Thư Viện Lore</Link>
             </section>
         );
     }
@@ -29,7 +29,7 @@ function StoryDetail() {
             }}></div>
 
             <p className="eyebrow">{chapter.title}</p>
-            <h1>Nội dung truyện</h1>
+            <h1>Biên Niên Ký Cổ Đại</h1>
 
             {/* Banner Chương Truyện */}
             {chapter.banner && (
@@ -70,7 +70,7 @@ function StoryDetail() {
             </div>
             
             <Link to="/history" style={{ display: 'inline-block', marginTop: '40px', color: 'gold', textDecoration: 'none', fontWeight: 'bold' }}>
-                ← Quay lại danh sách chương
+                ← Quay Lại Thư Viện Lore
             </Link>
         </section>
     );

@@ -12,8 +12,8 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-// Render requires the PORT environment variable and binding to 0.0.0.0
-const port = process.env.PORT || process.env.API_PORT || 4000;
+// Bind to PORT, API_PORT, or 3000 for AI Studio preview
+const port = Number(process.env.PORT || process.env.API_PORT || 3000);
 
 // CORS: Allow Render domain or all for connectivity
 app.use(cors());
@@ -47,7 +47,7 @@ const distPath = path.join(__dirname, '../dist');
 app.use(express.static(distPath));
 
 // 3. Catch-all: Use Regex compatible with Express 5 to serve index.html for non-API routes
-app.get(/^(?!\/api).+/, (req, res) => {
+app.get(/^(?!\/api).*/, (req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 

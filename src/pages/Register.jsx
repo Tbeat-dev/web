@@ -50,24 +50,24 @@ function Register() {
     <section className="login-page">
       <div className="login-card">
         <div className="login-header">
-          <p className="eyebrow">Join us</p>
-          <h1>Tạo tài khoản T-beat Studio</h1>
-          <p>Bắt đầu quản lý các dự án âm nhạc của bạn.</p>
+          <p className="eyebrow">Chiêu Mộ Chiến Binh</p>
+          <h1>Ghi Danh Vào T-beat Guild</h1>
+          <p>Khởi tạo hồ sơ mạo hiểm giả và bắt đầu hành trình.</p>
         </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
           <label className="form-field">
-            Full Name
+            Danh Xưng Nhân Vật
             <input
               type="text"
               name="name"
-              placeholder="Your Name"
+              placeholder="Tên chiến binh của bạn"
               required
             />
           </label>
 
           <label className="form-field">
-            Email
+            Hộp Thư Mạo Hiểm Giả (Email)
             <input
               type="email"
               name="email"
@@ -78,18 +78,18 @@ function Register() {
           </label>
 
           <label className="form-field">
-            Password
+            Mật Khẩu Ấn Ký
             <input
               type="password"
               name="password"
-              placeholder="Create a password"
+              placeholder="Tạo mật khẩu bí mật"
               autoComplete="new-password"
               required
             />
           </label>
 
           <div className="login-options">
-            <Link to="/login">Đã có tài khoản? Đăng nhập</Link>
+            <Link to="/login">Đã thuộc Guild? Mở cổng ngay</Link>
           </div>
 
           {message ? (
@@ -97,12 +97,12 @@ function Register() {
           ) : null}
 
           <button className="login-button" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Registering...' : 'Register'}
+            {isSubmitting ? 'Đang khắc ấn ký...' : 'Ghi Danh Guild'}
           </button>
         </form>
 
         <p className="signup-text">
-          Đã có tài khoản? <Link to="/login">Đăng nhập ngay</Link>
+          Đã có thẻ Guild? <Link to="/login">Bước vào cổng ngay</Link>
         </p>
       </div>
     </section>

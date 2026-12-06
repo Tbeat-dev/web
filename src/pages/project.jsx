@@ -33,11 +33,11 @@ function Project() {
 
   return (
     <section className="intro page-entry-fade">
-      <p className="eyebrow">Our Projects</p>
-      <h1>Tổng Hợp Dự Án.</h1>
+      <p className="eyebrow">Bảng Nhiệm Vụ Guild</p>
+      <h1>Chiến Dịch Đang Rèn.</h1>
       <p>
-        Tất cả các dự án đang được phát triển bởi T-beat Studio.
-        Mỗi dự án đều là một bước tiến trên con đường xây dựng thế giới game mơ ước.
+        Tất cả các chiến dịch đang được rèn đúc tại Xưởng Rèn T-beat.
+        Mỗi nhiệm vụ là một bước tiến trên con đường khai mở đại lục huyền thoại.
       </p>
 
       {/* Project Cards */}
@@ -82,7 +82,7 @@ function Project() {
             {/* Progress Bar */}
             <div style={{ marginBottom: '20px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <span style={{ color: '#9ca3af', fontSize: '0.8rem' }}>Tiến độ hoàn thành</span>
+                <span style={{ color: '#9ca3af', fontSize: '0.8rem' }}>Tiến độ chinh phục</span>
                 <span style={{ color: '#43b1b1', fontSize: '0.8rem', fontWeight: 700 }}>{proj.progress}%</span>
               </div>
               <div style={{
@@ -119,8 +119,8 @@ function Project() {
 
       {/* Feature Highlights */}
       <div style={{ marginTop: '60px' }}>
-        <p className="eyebrow" style={{ marginBottom: '24px' }}>
-          ✨ Tính Năng Nổi Bật
+        <p className="eyebrow" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Icon name="sparkles" size={22} /> Hệ Thống Kỹ Năng & Cơ Chế
         </p>
         <div style={{
           display: 'grid',

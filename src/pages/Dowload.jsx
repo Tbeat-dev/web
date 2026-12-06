@@ -25,11 +25,11 @@ function Download() {
 
   return (
     <section className="intro page-entry-fade">
-      <p className="eyebrow">Downloads</p>
-      <h1>Tải Xuống Game.</h1>
+      <p className="eyebrow">Kho Trang Bị & Bản Cài</p>
+      <h1>Tải Khí Giới Nhập Cuộc.</h1>
       <p>
-        Game hiện đang trong giai đoạn phát triển tích cực. Bản alpha sẽ sớm được phát hành
-        cho cộng đồng thử nghiệm. Đăng ký tài khoản để nhận thông báo sớm nhất!
+        Thế giới đang được hoàn thiện trong lò rèn. Phiên bản thử nghiệm Alpha sẽ sớm mở cổng
+        cho các mạo hiểm giả tiên phong. Đăng ký Guild để nhận mật thư triệu hồi sớm nhất!
       </p>
 
       {/* Platform Cards */}
@@ -71,11 +71,11 @@ function Download() {
             >
               {p.available ? (
                 <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                  <Icon name="download" size={20} /> Tải về {p.name}
+                  <Icon name="download" size={20} /> Nhận Ấn Bản {p.name}
                 </span>
               ) : (
                 <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                  <Icon name="lock" size={20} /> Chưa phát hành
+                  <Icon name="lock" size={20} /> Đang Phong Ấn
                 </span>
               )}
             </button>
@@ -95,17 +95,17 @@ function Download() {
         <p style={{ margin: '0 0 12px' }}>
           <Icon name="hourglass" size={48} />
         </p>
-        <h3 style={{ color: 'gold', margin: '0 0 12px', fontSize: '1.3rem' }}>Bản Alpha đang được hoàn thiện!</h3>
+        <h3 style={{ color: 'gold', margin: '0 0 12px', fontSize: '1.3rem' }}>Cổng Alpha Đang Được Khai Mở!</h3>
         <p style={{ color: '#d1d5db', margin: 0, lineHeight: 1.7 }}>
-          Đăng ký tài khoản trên website để nhận thông báo ngay khi game ra mắt.
-          Những người đăng ký sớm sẽ nhận được phần thưởng đặc biệt trong game!
+          Ghi danh tại Hội Quán để nhận mật thư ngay khi đại lục mở cửa.
+          Những mạo hiểm giả tiên phong sẽ nhận được bảo vật độc quyền trong game!
         </p>
       </div>
 
       {/* Patch Notes */}
       <div style={{ marginTop: '60px' }}>
         <p className="eyebrow" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Icon name="clipboard" size={24} /> Lịch Sử Phiên Bản
+          <Icon name="clipboard" size={24} /> Nhật Ký Cập Nhật Ấn Bản
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {patches.map((patch, i) => (
@@ -140,7 +140,7 @@ function Download() {
       {/* System Requirements */}
       <div style={{ marginTop: '60px' }}>
         <p className="eyebrow" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Icon name="laptop" size={24} /> Yêu Cầu Cấu Hình (Dự Kiến)
+          <Icon name="laptop" size={24} /> Chuẩn Chiến Binh Yêu Cầu
         </p>
         <div style={{
           display: 'grid',
@@ -149,11 +149,11 @@ function Download() {
         }}>
           {[
             {
-              label: 'Tối thiểu',
+              label: 'Cấp Tập Sự (Tối thiểu)',
               specs: ['OS: Windows 10 64-bit', 'CPU: Intel Core i3', 'RAM: 4 GB', 'GPU: Integrated Graphics', 'Storage: 2 GB'],
             },
             {
-              label: 'Khuyến nghị',
+              label: 'Cấp Huyền Thoại (Khuyến nghị)',
               specs: ['OS: Windows 10/11 64-bit', 'CPU: Intel Core i5 / Ryzen 5', 'RAM: 8 GB', 'GPU: GTX 1050 / RX 570', 'Storage: 4 GB SSD'],
             },
           ].map((req, i) => (
