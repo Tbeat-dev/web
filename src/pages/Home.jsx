@@ -8,6 +8,8 @@ import {
 } from '../config/tools.config.js';
 import { useAuth } from '../hooks/useApp.js';
 import Icon from '../components/Icon.jsx';
+import PvzPixelGame from '../components/pvz/PvzPixelGame.jsx';
+import PvzPortableEmbed from '../components/pvz/PvzPortableEmbed.jsx';
 
 const LAST_TOOL_KEY = 'tbeat_last_tool_id';
 const OPEN_IN_HUB_KEY = 'tbeat_open_in_hub';
@@ -196,6 +198,9 @@ function Home() {
   const [embedFullscreen, setEmbedFullscreen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [panelTab, setPanelTab] = useState('portable');
+  const [pvzPlaying, setPvzPlaying] = useState(false);
+  const [pvzFullscreen, setPvzFullscreen] = useState(false);
   const [online, setOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
@@ -305,6 +310,9 @@ function Home() {
       }
 
       if (e.key === 'Escape') {
+        if (pvzFullscreen) {
+          return;
+        }
         if (paletteOpen) {
           setPaletteOpen(false);
           return;
@@ -329,7 +337,7 @@ function Home() {
         return;
       }
 
-      if (!isTyping && !paletteOpen && /^[1-6]$/.test(e.key)) {
+      if (!isTyping && !paletteOpen && !pvzPlaying && !pvzFullscreen && /^[1-6]$/.test(e.key)) {
         const tool = TOOLS[Number(e.key) - 1];
         if (tool) {
           setSelectedTool(tool);
@@ -343,7 +351,7 @@ function Home() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [paletteOpen, embedTool, embedFullscreen, selectedTool, infoVisible, launchTool]);
+  }, [paletteOpen, embedTool, embedFullscreen, selectedTool, infoVisible, launchTool, pvzPlaying, pvzFullscreen]);
 
   useEffect(() => {
     if (paletteOpen) {
@@ -508,9 +516,9 @@ function Home() {
             type="button"
             className="factory-btn-ghost"
             onClick={() => setInfoVisible((prev) => !prev)}
-            aria-label={infoVisible ? 'Đóng cuộn giấy giám định' : 'Mở cuộn giấy giám định'}
+            aria-label={infoVisible ? 'Ẩn bảng PvZ và cẩm nang' : 'Mở bảng PvZ và cẩm nang'}
           >
-            {infoVisible ? 'Đóng Cuộn Giấy' : 'Mở Cuộn Giấy'}
+            {infoVisible ? 'Ẩn Bảng Phải' : 'Mở PvZ Pixel'}
           </button>
         </div>
       </section>
@@ -631,20 +639,68 @@ function Home() {
           })}
         </div>
 
-        {/* INFO PANEL */}
+        {/* INFO / PVZ MINI-GAME PANEL */}
         {infoVisible && (
-          <aside className="factory-info-panel" aria-label="Cuộn giấy giám định">
+          <aside className="factory-info-panel" aria-label="Trò chơi PvZ Pixel và cẩm nang">
             <div className="factory-info-header">
-              <h2>{selectedTool ? 'Giám Định Pháp Khí' : 'Cẩm Nang Mạo Hiểm'}</h2>
-              <button
-                type="button"
-                className="factory-btn-ghost"
-                style={{ padding: '4px 10px' }}
-                onClick={() => setInfoVisible(false)}
-                aria-label="Đóng Cuộn Giấy"
-              >
-                ✕
-              </button>
+              {selectedTool ? (
+                <h2>Giám Định Pháp Khí</h2>
+              ) : (
+                <div className="pvz-panel-tabs" role="tablist">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={panelTab === 'portable'}
+                    className={`pvz-panel-tab ${panelTab === 'portable' ? 'active' : ''}`}
+                    onClick={() => setPanelTab('portable')}
+                  >
+                    PvZ Portable
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={panelTab === 'pvz'}
+                    className={`pvz-panel-tab ${panelTab === 'pvz' ? 'active' : ''}`}
+                    onClick={() => setPanelTab('pvz')}
+                  >
+                    PvZ Bản Lai
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={panelTab === 'guide'}
+                    className={`pvz-panel-tab ${panelTab === 'guide' ? 'active' : ''}`}
+                    onClick={() => setPanelTab('guide')}
+                  >
+                    Cẩm Nang
+                  </button>
+                </div>
+              )}
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                {selectedTool ? (
+                  <button
+                    type="button"
+                    className="factory-btn-ghost"
+                    style={{ padding: '4px 10px', fontSize: '0.76rem' }}
+                    onClick={() => {
+                      setSelectedTool(null);
+                      setPanelTab('pvz');
+                    }}
+                  >
+                    Chơi PvZ
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="factory-btn-ghost"
+                  style={{ padding: '4px 10px' }}
+                  onClick={() => setInfoVisible(false)}
+                  aria-label="Đóng bảng bên phải"
+                >
+                  ✕
+                </button>
+              </div>
             </div>
 
             {selectedTool ? (
@@ -727,6 +783,13 @@ function Home() {
                   </button>
                 )}
               </>
+            ) : panelTab === 'portable' ? (
+              <PvzPortableEmbed onFullscreenChange={setPvzFullscreen} />
+            ) : panelTab === 'pvz' ? (
+              <PvzPixelGame
+                onFullscreenChange={setPvzFullscreen}
+                onPlayingChange={setPvzPlaying}
+              />
             ) : (
               <>
                 <ul className="factory-info-list">
