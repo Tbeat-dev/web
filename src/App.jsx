@@ -14,94 +14,40 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { useAuth } from './hooks/useApp.js';
 import './styles/global.css';
 
-function AmbientCanvasBackdrop() {
-  const canvasRef = useRef(null);
+function VideoBackdrop() {
+  const videoRef = useRef(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
-    let animId = 0;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
-    const particles = Array.from({ length: 48 }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 0.9 + Math.random() * 1.8,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: -0.18 - Math.random() * 0.4,
-      alpha: 0.16 + Math.random() * 0.42,
-      color: i % 3 === 0 ? '67, 177, 177' : '240, 215, 146',
-    }));
-
-    let tick = 0;
-    const renderFrame = () => {
-      tick += 0.006;
-      ctx.clearRect(0, 0, width, height);
-
-      const grad = ctx.createRadialGradient(
-        width * (0.5 + Math.sin(tick) * 0.06),
-        height * (0.3 + Math.cos(tick * 0.7) * 0.05),
-        40,
-        width * 0.5,
-        height * 0.45,
-        Math.max(width, height) * 0.9
-      );
-      grad.addColorStop(0, 'rgba(34, 46, 52, 0.34)');
-      grad.addColorStop(0.5, 'rgba(14, 13, 18, 0.86)');
-      grad.addColorStop(1, 'rgba(10, 9, 12, 1)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      for (const p of particles) {
-        if (!prefersReducedMotion) {
-          p.x += p.vx + Math.sin(tick + p.y * 0.008) * 0.12;
-          p.y += p.vy;
-          if (p.y < -10) {
-            p.y = height + 10;
-            p.x = Math.random() * width;
-          }
-          if (p.x < -10) p.x = width + 10;
-          if (p.x > width + 10) p.x = -10;
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
-        ctx.fill();
-      }
-
-      if (!prefersReducedMotion) {
-        animId = window.requestAnimationFrame(renderFrame);
-      }
-    };
-
-    renderFrame();
-    return () => {
-      if (animId) window.cancelAnimationFrame(animId);
-      window.removeEventListener('resize', handleResize);
-    };
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 -z-10 h-full w-full pointer-events-none"
+    <div
+      className="fixed inset-0 z-0 h-screen w-screen overflow-hidden pointer-events-none bg-[#08070b]"
       aria-hidden="true"
-    />
+    >
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        src="/comic.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+      />
+      <div
+        className="absolute inset-0"
+        style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
+      />
+    </div>
   );
 }
 
@@ -133,7 +79,7 @@ function AppShell() {
 
   return (
     <div className="relative min-h-screen flex flex-col text-parchment">
-      <AmbientCanvasBackdrop />
+      <VideoBackdrop />
 
       {/* Top Game Portal Bar: Strict 3-Zone Contract */}
       <header className="sticky top-0 z-40 border-b border-gold-deep/30 bg-obsidian/90 backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
@@ -300,7 +246,7 @@ function AppShell() {
       </header>
 
       {/* Main Route Viewport */}
-      <main className="flex-1 w-full mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <main className="relative flex-1 w-full mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -322,7 +268,7 @@ function AppShell() {
       </main>
 
       {/* Quiet Guild Footer */}
-      <footer className="border-t border-gold-deep/20 bg-obsidian/85">
+      <footer className="relative border-t border-gold-deep/20 bg-obsidian/85">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
             <span className="font-display text-base font-bold text-gold rpg-label-rune">

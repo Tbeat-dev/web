@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
   ExternalLink,
   Gamepad2,
   Maximize2,
@@ -20,7 +19,6 @@ import { storyData } from '../data/story.js';
 import { useAuth } from '../hooks/useApp.js';
 import Icon from '../components/Icon.jsx';
 import PvzPixelGame from '../components/pvz/PvzPixelGame.jsx';
-import PvzPortableEmbed from '../components/pvz/PvzPortableEmbed.jsx';
 import heroForgeImg from '../assets/images/hero_rpg_forge_1796644379085.jpg';
 
 const LAST_TOOL_KEY = 'tbeat_last_tool_id';
@@ -192,7 +190,9 @@ function EmbeddedToolPanel({ tool, fullscreen, setFullscreen, onClose }) {
 function Home() {
   const { user } = useAuth();
 
-  const [selectedTool, setSelectedTool] = useState(null);
+  const [selectedTool, setSelectedTool] = useState(
+    () => TOOLS.find((t) => t.id === 'world-editor') || TOOLS[0]
+  );
   const [infoVisible, setInfoVisible] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1280 : true
   );
@@ -215,7 +215,7 @@ function Home() {
   const [embedFullscreen, setEmbedFullscreen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [panelTab, setPanelTab] = useState('portable');
+  const [panelTab, setPanelTab] = useState('pvz');
   const [pvzPlaying, setPvzPlaying] = useState(false);
   const [pvzFullscreen, setPvzFullscreen] = useState(false);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
@@ -397,7 +397,7 @@ function Home() {
               Xưởng Rèn T-beat
             </h1>
             <p className="m-0 max-w-xl text-base text-parchment/85 leading-relaxed">
-              Không gian chế tác thế giới game nhập vai: kết nối Bàn Đồ Thế Giới 3D, lò luyện nhân vật, bảng nhiệm vụ và thư viện cốt truyện của Guild.
+              Không gian chế tác thế giới game nhập vai: kết nối Trình Chỉnh Sửa Thế Giới 3D, lò luyện nhân vật, bảng nhiệm vụ và thư viện cốt truyện của Guild.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -408,7 +408,7 @@ function Home() {
                     className="rpg-btn-primary min-h-[44px]"
                     onClick={() => launchTool(continueTool)}
                   >
-                    <span>Mở {continueTool.name}</span>
+                    <span className="rpg-text-electric">Mở {continueTool.name}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 ) : (
@@ -419,7 +419,7 @@ function Home() {
                     className="rpg-btn-primary min-h-[44px]"
                     onClick={() => launchTool(continueTool, true)}
                   >
-                    <span>Mở {continueTool.name}</span>
+                    <span className="rpg-text-electric">Mở {continueTool.name}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 )
@@ -427,11 +427,6 @@ function Home() {
 
               <Link to="/project" className="rpg-btn-secondary min-h-[44px]">
                 Xem bảng nhiệm vụ
-              </Link>
-
-              <Link to="/history" className="rpg-btn-secondary min-h-[44px]">
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>Thư viện Lore</span>
               </Link>
             </div>
           </div>
@@ -735,19 +730,6 @@ function Home() {
                     <button
                       type="button"
                       role="tab"
-                      aria-selected={panelTab === 'portable'}
-                      className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer border-0 transition-colors ${
-                        panelTab === 'portable'
-                          ? 'bg-gold/18 text-gold'
-                          : 'bg-transparent text-muted hover:text-parchment'
-                      }`}
-                      onClick={() => setPanelTab('portable')}
-                    >
-                      PvZ Portable
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
                       aria-selected={panelTab === 'pvz'}
                       className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer border-0 transition-colors ${
                         panelTab === 'pvz'
@@ -880,8 +862,6 @@ function Home() {
                     </button>
                   )}
                 </div>
-              ) : panelTab === 'portable' ? (
-                <PvzPortableEmbed onFullscreenChange={setPvzFullscreen} />
               ) : panelTab === 'pvz' ? (
                 <PvzPixelGame
                   onFullscreenChange={setPvzFullscreen}
@@ -895,7 +875,7 @@ function Home() {
                       Bật <strong>Mở tại trang</strong> để chạy công cụ trực tiếp trong khung nhìn hiện tại.
                     </li>
                     <li>
-                      Chuyển sang tab <strong>PvZ Portable</strong> hoặc <strong>PvZ Bản Lai</strong> để giải trí phụ ngay trong trình duyệt.
+                      Chuyển sang tab <strong>PvZ Bản Lai</strong> để giải trí phụ ngay trong trình duyệt.
                     </li>
                   </ul>
 

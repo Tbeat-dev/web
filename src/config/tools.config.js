@@ -54,7 +54,7 @@ export const TOOLS = [
   {
     id: "world-editor",
     group: "build",
-    name: "Bàn Đồ Thế Giới (World Editor)",
+    name: "Trình Chỉnh Sửa Thế Giới",
     desc: "Dựng map 3D, vẽ địa hình và triệu hồi AI World Builder.",
     longDesc:
       "Pháp khí kiến tạo thế giới 3D trực tiếp trên trình duyệt thuộc hệ sinh thái T-BEAT GUILD. Hỗ trợ điêu khắc địa hình, quản lý tầng cảnh và AI World Builder.",
