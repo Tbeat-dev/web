@@ -5,18 +5,16 @@ function Project() {
     {
       name: 'MMORPG 2D — T-beat World',
       status: 'Đang phát triển',
-      statusColor: '#43b1b1',
       icon: '🗡️',
-      desc: 'Game MMORPG 2D top-down với hệ thống chiến đấu combo, EXP & lên cấp, Day/Night cycle và cốt truyện phong phú. Được xây dựng bằng Unity + C#.',
+      desc: 'Game MMORPG 2D top-down với hệ thống chiến đấu combo, EXP & lên cấp, chu kỳ ngày đêm và cốt truyện phong phú. Được xây dựng bằng Unity + C#.',
       tags: ['Unity', 'C#', '2D', 'MMORPG', 'Top-down'],
       progress: 35,
     },
     {
       name: 'T-beat Studio Website',
       status: 'Đang phát triển',
-      statusColor: '#43b1b1',
       icon: 'globe',
-      desc: 'Website giới thiệu dự án game, tích hợp hệ thống đăng nhập, xem cốt truyện và tải game. Được xây dựng bằng React + Vite + Express + MySQL.',
+      desc: 'Website giới thiệu dự án game, tích hợp hệ thống đăng nhập, đọc thư viện cốt truyện và tải bản cài đặt. Được xây dựng bằng React + Vite + Express + MySQL.',
       tags: ['React', 'Vite', 'Express', 'MySQL', 'JWT'],
       progress: 60,
     },
@@ -32,128 +30,92 @@ function Project() {
   ];
 
   return (
-    <section className="intro page-entry-fade">
-      <p className="eyebrow">Bảng Nhiệm Vụ Guild</p>
-      <h1>Chiến Dịch Đang Rèn.</h1>
-      <p>
-        Tất cả các chiến dịch đang được rèn đúc tại Xưởng Rèn T-beat.
-        Mỗi nhiệm vụ là một bước tiến trên con đường khai mở đại lục huyền thoại.
-      </p>
+    <div className="page-entry-fade mx-auto flex max-w-4xl flex-col gap-12">
+      <header className="flex flex-col gap-4 border-b border-gold-deep/25 pb-8">
+        <p className="m-0 text-xs sm:text-sm font-bold uppercase rpg-label-shimmer">
+          Bảng Nhiệm Vụ Guild
+        </p>
+        <h1 className="m-0 font-display text-4xl sm:text-5xl font-bold rpg-heading-gradient">
+          Chiến Dịch Đang Rèn
+        </h1>
+        <p className="m-0 max-w-2xl text-base sm:text-lg text-parchment/85 leading-relaxed">
+          Tất cả các chiến dịch đang được rèn đúc tại Xưởng Rèn T-beat. Mỗi nhiệm vụ là một bước tiến trên con đường khai mở đại lục huyền thoại.
+        </p>
+      </header>
 
-      {/* Project Cards */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', marginTop: '48px' }}>
-        {projects.map((proj, i) => (
-          <div key={i} style={{
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: '20px',
-            padding: '32px',
-            transition: 'all 0.3s ease',
-          }}
-            onMouseEnter={e => {
-              e.currentTarget.style.borderColor = 'rgba(67,177,177,0.4)';
-              e.currentTarget.style.background = 'rgba(67,177,177,0.05)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-              e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
-            }}
+      {/* Active Campaigns */}
+      <section aria-label="Danh sách chiến dịch" className="flex flex-col gap-6">
+        {projects.map((proj) => (
+          <article
+            key={proj.name}
+            className="group rpg-frame flex flex-col gap-5 rounded-2xl p-6 sm:p-8 hover:border-teal/55 transition-colors"
           >
-            {/* Header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
-              <Icon name={proj.icon} size={48} />
-              <div style={{ flex: 1 }}>
-                <h3 style={{ margin: '0 0 4px', color: 'white', fontSize: '1.2rem' }}>{proj.name}</h3>
-                <span style={{
-                  display: 'inline-block',
-                  background: `rgba(${proj.statusColor === '#43b1b1' ? '67,177,177' : '255,215,0'},0.15)`,
-                  border: `1px solid ${proj.statusColor}55`,
-                  color: proj.statusColor,
-                  padding: '2px 10px',
-                  borderRadius: '20px',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                }}>● {proj.status}</span>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold-deep/35 bg-obsidian/70 transition-transform duration-200 group-hover:scale-105">
+                <Icon name={proj.icon} size={36} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h2 className="m-0 font-display text-2xl font-bold text-gold rpg-label-hover">
+                  {proj.name}
+                </h2>
+                <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted">
+                  <span className="text-teal font-semibold rpg-label-glow">{proj.status}</span>
+                  {proj.tags.map((tag) => (
+                    <span key={tag}>· {tag}</span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <p style={{ margin: '0 0 20px', color: '#d1d5db', lineHeight: 1.7, fontSize: '0.95rem' }}>{proj.desc}</p>
+            <p className="m-0 text-sm sm:text-base text-parchment/85 leading-relaxed">
+              {proj.desc}
+            </p>
 
-            {/* Progress Bar */}
-            <div style={{ marginBottom: '20px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <span style={{ color: '#9ca3af', fontSize: '0.8rem' }}>Tiến độ chinh phục</span>
-                <span style={{ color: '#43b1b1', fontSize: '0.8rem', fontWeight: 700 }}>{proj.progress}%</span>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between text-xs sm:text-sm">
+                <span className="text-muted">Tiến độ hoàn thiện</span>
+                <span className="font-semibold text-teal tabular-nums">{proj.progress}%</span>
               </div>
-              <div style={{
-                width: '100%', height: '6px',
-                background: 'rgba(255,255,255,0.08)',
-                borderRadius: '99px', overflow: 'hidden',
-              }}>
-                <div style={{
-                  width: `${proj.progress}%`, height: '100%',
-                  background: 'linear-gradient(90deg, #43b1b1, #7eddd8)',
-                  borderRadius: '99px',
-                  transition: 'width 1s ease',
-                }} />
+              <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-teal to-gold"
+                  style={{ width: `${proj.progress}%` }}
+                />
               </div>
             </div>
-
-            {/* Tags */}
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              {proj.tags.map((tag, j) => (
-                <span key={j} style={{
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  color: '#d1d5db',
-                  padding: '4px 12px',
-                  borderRadius: '20px',
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                }}>{tag}</span>
-              ))}
-            </div>
-          </div>
+          </article>
         ))}
-      </div>
+      </section>
 
       {/* Feature Highlights */}
-      <div style={{ marginTop: '60px' }}>
-        <p className="eyebrow" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Icon name="sparkles" size={22} /> Hệ Thống Kỹ Năng & Cơ Chế
-        </p>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '16px',
-        }}>
-          {features.map((f, i) => (
-            <div key={i} style={{
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: '14px',
-              padding: '20px',
-              transition: 'all 0.3s ease',
-            }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = 'rgba(255,215,0,0.3)';
-                e.currentTarget.style.transform = 'translateY(-4px)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
+      <section className="flex flex-col gap-5">
+        <div className="flex items-center gap-2.5 border-b border-white/10 pb-3">
+          <Icon name="sparkles" size={22} />
+          <h2 className="m-0 font-display text-2xl font-bold text-gold rpg-label-rune">
+            Hệ Thống Kỹ Năng & Cơ Chế
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {features.map((f) => (
+            <article
+              key={f.title}
+              className="group flex flex-col gap-3 rounded-xl border border-white/10 bg-ironwood/85 p-5 hover:border-gold-deep/55 hover:-translate-y-0.5 transition-all duration-200"
             >
-              <div style={{ marginBottom: '10px' }}>
-                <Icon name={f.icon} size={40} />
+              <Icon name={f.icon} size={34} />
+              <div className="flex flex-col gap-1">
+                <h3 className="m-0 font-display text-lg font-bold text-gold rpg-label-hover">
+                  {f.title}
+                </h3>
+                <p className="m-0 text-sm text-parchment/75 leading-relaxed">
+                  {f.desc}
+                </p>
               </div>
-              <h4 style={{ margin: '0 0 6px', color: 'gold', fontSize: '0.95rem' }}>{f.title}</h4>
-              <p style={{ margin: 0, color: '#9ca3af', fontSize: '0.82rem', lineHeight: 1.6 }}>{f.desc}</p>
-            </div>
+            </article>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 

@@ -22,24 +22,24 @@ function Register() {
       const response = await fetch('/api/auth/register', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name, email, password })
+        body: JSON.stringify({ name, email, password }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        setMessage(data.message ?? 'Registration failed');
+        setMessage(data.message ?? 'Đăng ký thất bại');
         setMessageType('error');
         return;
       }
 
       setMessage('Tạo tài khoản thành công! Đang chuyển về trang đăng nhập...');
       setMessageType('success');
-      setTimeout(() => navigate('/login'), 2000);
+      window.setTimeout(() => navigate('/login'), 1800);
     } catch {
-      setMessage('Cannot connect to the server');
+      setMessage('Không thể kết nối tới máy chủ');
       setMessageType('error');
     } finally {
       setIsSubmitting(false);
@@ -47,62 +47,83 @@ function Register() {
   }
 
   return (
-    <section className="login-page">
-      <div className="login-card">
-        <div className="login-header">
-          <p className="eyebrow">Chiêu Mộ Chiến Binh</p>
-          <h1>Ghi Danh Vào T-beat Guild</h1>
-          <p>Khởi tạo hồ sơ mạo hiểm giả và bắt đầu hành trình.</p>
-        </div>
+    <section className="page-entry-fade flex min-h-[calc(100vh-14rem)] items-center justify-center py-6">
+      <div className="rpg-frame w-full max-w-md rounded-2xl p-6 sm:p-8">
+        <header className="mb-7 flex flex-col gap-2">
+          <p className="m-0 text-xs font-bold uppercase rpg-label-shimmer">
+            Chiêu Mộ Chiến Binh
+          </p>
+          <h1 className="m-0 font-display text-3xl sm:text-4xl font-bold rpg-heading-gradient">
+            Ghi Danh Vào Guild
+          </h1>
+          <p className="m-0 text-sm text-muted leading-relaxed">
+            Khởi tạo hồ sơ mạo hiểm giả và bắt đầu hành trình khám phá T-beat.
+          </p>
+        </header>
 
-        <form className="login-form" onSubmit={handleSubmit}>
-          <label className="form-field">
-            Danh Xưng Nhân Vật
+        <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+          <label className="flex flex-col gap-1.5 text-sm font-semibold text-parchment">
+            <span>Tên nhân vật</span>
             <input
               type="text"
               name="name"
               placeholder="Tên chiến binh của bạn"
               required
+              className="min-h-[44px] w-full rounded-lg border border-gold-deep/30 bg-obsidian/70 px-3.5 py-2.5 text-sm text-white placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
             />
           </label>
 
-          <label className="form-field">
-            Hộp Thư Mạo Hiểm Giả (Email)
+          <label className="flex flex-col gap-1.5 text-sm font-semibold text-parchment">
+            <span>Email</span>
             <input
               type="email"
               name="email"
               placeholder="demo@example.com"
               autoComplete="email"
               required
+              className="min-h-[44px] w-full rounded-lg border border-gold-deep/30 bg-obsidian/70 px-3.5 py-2.5 text-sm text-white placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
             />
           </label>
 
-          <label className="form-field">
-            Mật Khẩu Ấn Ký
+          <label className="flex flex-col gap-1.5 text-sm font-semibold text-parchment">
+            <span>Mật khẩu</span>
             <input
               type="password"
               name="password"
-              placeholder="Tạo mật khẩu bí mật"
+              placeholder="Tạo mật khẩu bảo mật"
               autoComplete="new-password"
               required
+              className="min-h-[44px] w-full rounded-lg border border-gold-deep/30 bg-obsidian/70 px-3.5 py-2.5 text-sm text-white placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
             />
           </label>
 
-          <div className="login-options">
-            <Link to="/login">Đã thuộc Guild? Mở cổng ngay</Link>
-          </div>
+          {message && (
+            <p
+              role="status"
+              className={`m-0 rounded-lg border px-3.5 py-2.5 text-sm ${
+                messageType === 'success'
+                  ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
+                  : 'border-red-400/30 bg-red-500/10 text-red-200'
+              }`}
+            >
+              {message}
+            </p>
+          )}
 
-          {message ? (
-            <p className={`login-message ${messageType}`}>{message}</p>
-          ) : null}
-
-          <button className="login-button" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Đang khắc ấn ký...' : 'Ghi Danh Guild'}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="rpg-btn-primary mt-2 min-h-[44px] w-full text-base"
+          >
+            {isSubmitting ? 'Đang khởi tạo...' : 'Đăng ký tài khoản'}
           </button>
         </form>
 
-        <p className="signup-text">
-          Đã có thẻ Guild? <Link to="/login">Bước vào cổng ngay</Link>
+        <p className="mt-6 mb-0 border-t border-white/10 pt-4 text-center text-xs sm:text-sm text-muted">
+          Đã có tài khoản Guild?{' '}
+          <Link to="/login" className="font-semibold text-teal hover:text-gold transition-colors">
+            Đăng nhập ngay
+          </Link>
         </p>
       </div>
     </section>

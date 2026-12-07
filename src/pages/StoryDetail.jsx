@@ -1,79 +1,95 @@
 import { useParams, Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { storyData } from '../data/story.js';
 
 function StoryDetail() {
-    const { id } = useParams();
-    const chapter = storyData.chapters.find(c => c.id === parseInt(id));
+  const { id } = useParams();
+  const chapter = storyData.chapters.find((c) => c.id === parseInt(id, 10));
 
-    if (!chapter) {
-        return (
-            <section className="intro">
-                <h1>Không Tìm Thấy Cuộn Thư Này!</h1>
-                <Link to="/history" style={{ color: 'gold' }}>← Quay Lại Thư Viện Lore</Link>
-            </section>
-        );
-    }
-
+  if (!chapter) {
     return (
-        <section className="intro" style={{ position: 'relative', zIndex: 5, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            {/* Focus Mode Overlay - Làm tối nền 70% */}
-            <div style={{
-                position: 'fixed',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                background: 'rgba(0, 0, 0, 0.7)',
-                zIndex: -1,
-                pointerEvents: 'none'
-            }}></div>
-
-            <p className="eyebrow">{chapter.title}</p>
-            <h1>Biên Niên Ký Cổ Đại</h1>
-
-            {/* Banner Chương Truyện */}
-            {chapter.banner && (
-                <div className="page-entry-fade" style={{ 
-                    marginTop: '40px', 
-                    width: '100%', 
-                    borderRadius: '16px', 
-                    overflow: 'hidden',
-                    boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
-                    border: '1px solid rgba(255,255,255,0.1)'
-                }}>
-                    <img src={chapter.banner} alt="Chapter Banner" style={{ width: '100%', height: 'auto', display: 'block' }} />
-                </div>
-            )}
-            
-            <div className="story-content" style={{ marginTop: '50px', width: '100%' }}>
-                {/* Lặp qua danh sách ảnh của chương */}
-                {chapter.images.map((imgUrl, index) => (
-                    <div key={index} 
-                        className="story-chapter-fade"
-                        style={{ 
-                            width: '100%', 
-                            minHeight: '200px', 
-                            background: 'rgba(255,255,255,0.02)', 
-                            display: 'flex', 
-                            alignItems: 'center', 
-                            justifyContent: 'center',
-                            borderRadius: '12px',
-                            marginBottom: '24px',
-                            overflow: 'hidden'
-                        }}
-                    >
-                        <img src={imgUrl} alt={`Trang ${index + 1}`} style={{ width: '100%', height: 'auto', display: 'block' }} />
-                    </div>
-                ))}
-                
-                <p style={{ textAlign: 'center', lineHeight: '1.8' }}>{chapter.content}</p>
-            </div>
-            
-            <Link to="/history" style={{ display: 'inline-block', marginTop: '40px', color: 'gold', textDecoration: 'none', fontWeight: 'bold' }}>
-                ← Quay Lại Thư Viện Lore
-            </Link>
-        </section>
+      <section className="page-entry-fade mx-auto flex max-w-2xl flex-col items-center gap-4 py-16 text-center">
+        <h1 className="m-0 font-display text-3xl sm:text-4xl font-bold text-gold">
+          Không Tìm Thấy Cuộn Thư Này
+        </h1>
+        <p className="m-0 text-base text-muted">
+          Chương truyện bạn đang tìm chưa được khai mở hoặc không tồn tại.
+        </p>
+        <Link to="/history" className="rpg-btn-secondary">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Quay lại Thư Viện Lore</span>
+        </Link>
+      </section>
     );
+  }
+
+  return (
+    <article className="page-entry-fade mx-auto flex max-w-4xl flex-col gap-8">
+      <div className="flex items-center justify-between">
+        <Link
+          to="/history"
+          className="group inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-[#fff3cc] transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+          <span className="rpg-label-hover">Thư Viện Lore</span>
+        </Link>
+        <span className="text-xs font-bold uppercase tracking-wider text-teal rpg-label-glow tabular-nums">
+          Chương {chapter.id}
+        </span>
+      </div>
+
+      <header className="flex flex-col gap-3 border-b border-gold-deep/25 pb-6">
+        <p className="m-0 text-xs sm:text-sm font-bold uppercase rpg-label-shimmer">
+          Biên Niên Ký Cổ Đại
+        </p>
+        <h1 className="m-0 font-display text-3xl sm:text-5xl font-bold rpg-heading-gradient">
+          {chapter.title}
+        </h1>
+      </header>
+
+      {chapter.banner && (
+        <div className="rpg-frame overflow-hidden rounded-2xl">
+          <img
+            src={chapter.banner}
+            alt={chapter.title}
+            referrerPolicy="no-referrer"
+            className="w-full h-auto block object-cover"
+          />
+        </div>
+      )}
+
+      {chapter.images && chapter.images.length > 0 && (
+        <div className="flex flex-col gap-6">
+          {chapter.images.map((imgUrl, index) => (
+            <figure
+              key={index}
+              className="m-0 overflow-hidden rounded-xl border border-gold-deep/25 bg-ironwood/75"
+            >
+              <img
+                src={imgUrl}
+                alt={`${chapter.title} — Trang ${index + 1}`}
+                referrerPolicy="no-referrer"
+                className="w-full h-auto block"
+              />
+            </figure>
+          ))}
+        </div>
+      )}
+
+      <div className="rpg-frame mx-auto w-full max-w-[68ch] rounded-2xl p-6 sm:p-8">
+        <p className="m-0 text-base sm:text-lg text-parchment/90 leading-relaxed">
+          {chapter.content}
+        </p>
+      </div>
+
+      <div className="flex justify-center pt-4">
+        <Link to="/history" className="rpg-btn-secondary">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Quay lại Thư Viện Lore</span>
+        </Link>
+      </div>
+    </article>
+  );
 }
 
 export default StoryDetail;
